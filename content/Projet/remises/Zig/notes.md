@@ -5,31 +5,33 @@ weight = 2
 
 # Théorie et pratique de Zig
 
-## Introduction
-Zig est un langage de programmation polyvalent développé par Andrew Kelley qui a été conçu d'améliorer le langage **C**.  La raison pourquoi le langage est développé est simplement parce que Andrew Kelley était insatisfait les autres langages, Go, Rust et C++.  C'est considéré comme un langage de niveau bas à cause de sa simplicité.
+## 1. Introduction
+Zig est un langage de programmation polyvalent développé par Andrew Kelley qui a été conçu d'améliorer et de remplacer le langage **C**.  La raison pourquoi le langage est développé est simplement parce que Andrew Kelley était insatisfait des autres langages, Go, Rust et C++.  C'est considéré comme un langage de niveau bas à cause de sa simplicité.
 
-### Caractéristiques de Zig
+### 1.1. Caractéristiques de Zig
 Voici les principales caractéristiques de Zig:
 - **Performance**:
 - **Simplicité**:
 - **Métaprogrammation**: 
 
-## Premier programme
+## 2. Premier programme
 Avant de commencer avec les notions, soyons un peu familier avec le langage.  Commencons avec un programme classique "Hello, World":
 
-## Notions de bases
+## 3. Notions de bases
 Nous allons voire 5 notions pour apprendre la base de Zig
-### Types
+### 3.1. Types
 
-### Opérateurs
+### 3.2. Opérateurs
 
-### Conditions
+### 3.3. Conditions
 
-### Boucles
+### 3.4. Boucles
 
-### Fonctions
+### 3.5. Fonctions
 
-## Comparaison avec C++
+## 4. Comparaison avec C++
+Comme si c'est un langage lié à C, c'est normal qu'il est comparé avec d'autres langages de programmation de systèmes.  On ne va pas comparer à toutes les langues.  On va plutôt le comparer à une langue de programmation qu'on est familier dans ce cours le C++
+
 
 ## Sources
 - Wikipédia: https://en.wikipedia.org/wiki/Zig_(programming_language)

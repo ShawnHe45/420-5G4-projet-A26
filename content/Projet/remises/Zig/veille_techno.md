@@ -13,7 +13,7 @@ Voici le prompt envoyé:
 > Explique-moi, en termes simples, qu'est-ce que Zig et quelles connaissances sont nécessaires pour comprendre le langage.
 
 Voici sa réponse directe:
-> [!info]
+> [!info] Réponse
 > **Zig en termes simples**
 >
 > **Zig** est un langage de programmation « système », créé par Andrew Kelley (première version publique vers 2016). C'est un cousin moderne du C : il vise la même chose (écrire des programmes rapides, proches de la machine) mais en corrigeant beaucoup de pièges du C.
@@ -66,13 +66,20 @@ Pour nous aider à la comparaison, nous allons utiliser les sources des notes de
 - Dev.to: article qui décrit le bon et le mal de Zig
 
 ## Analyse de la réponse et comparaison
-Claude nous donne une bonne idée à qu'est-ce que c'est Zig et ses caractéristiques.  Il explique bien en général à quoi il sert, les connaissances utiles.  Par contre, à cause qu'il explique en général, Claude ne va pas très loin et ses informations sont vagues et ambiguë. Il est assez vague, dans la section **À quoi sert-il**, sur l'impact que Zig amène.  Il est trop ambiguë à la section **Pour aller plus loin**.  Il n'explique pas bien comment commencer dans la section **Par où commencer**.  Ce qui est impressionnant, c'est que Claude dit qu'il n'a pas consulté de sources pour donner sa réponse, ses informations viennent de ses connaissances d'entraînement.  Par contre, il est susceptible d'avoir faire des erreurs.  Il nous recommende de consulter le site officiel.
+Claude nous donne une bonne idée à qu'est-ce que c'est Zig.  Il explique bien en général l'origine, les caractéristiques, les connaissances utiles et l'avertissement.  Par contre, à cause qu'il explique en général, Claude ne va pas très loin et ses informations sont vagues et ambiguë. Il est assez vague, dans la section <u>*À quoi sert-il ?*</u>, sur l'impact que Zig amène.  Il est trop élusive à la section <u>*Pour aller plus loin*</u>.  Il n'explique pas bien comment commencer dans la section <u>_Par où commencer_</u>.  Ce qui est impressionnant, c'est que Claude dit qu'il n'a pas consulté de sources pour donner sa réponse, ses informations viennent de ses connaissances d'entraînement.  Par contre, il est susceptible d'avoir faire des erreurs.  Il nous recommende de consulter le site officiel.
 <br>
 En comparant aux sources du cours, ces sources sont précises et plus complètes que Claude.  Ils sont facilement accessibles pour une recherche Internet.  Ces sources donnent des explications techniques et des exemples concrets.  Ils nous montrent comment les caractéristiques sont intégrés dans le code.
 
 ## Sources réseaux sociaux/youtube
+>[!tip]- zig va changer la programmation pour toujours
+><iframe width="850" height="530" src="https://www.youtube.com/embed/pnnx1bkFXng" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+Dans cette vidéo, on comprends pourquoi ça vaut la peine d'apprendre Zig.  Zig est un langage de programmation de systèmes qui peut être facilement apprendre par les nouveaux programmeurs en comparant à C et à Rust.  C est considéré peu sécuritaire en raison de l'absence de la protection automatique de mémoire, alors que Rust est considéré dur à cause de sa gestion stricte de la mémoire.  Dans Zig, tu peux développer ta propre gestion, donc créer tes propres allocateurs et tes propres règles.  Aussi, la vidéo nous montre qu'on est aussi responsable de la gestion des erreurs et Zig fournit des `runtime panics`.  En bref, si un nouveau programmeur aimerait avoir un goût d'un logiciel plus sécuritaire, Zig est recommandé.
+
+>[!tip]- Développer un jeu avec Zig est en fait très bon
+><iframe width="850" height="530" src="https://www.youtube.com/embed/xIFpg7sBVs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+Cette vidéo explique comment développer un jeu avec Zig.  Alors que tu as besoin des librairies faits par plusieurs personnes dans la communauté, coder avec Zig fait preuve d'être facile à cause de sa simplicité.  Tu as le contrôle absolue de tous les codes que tu as créé, il n'y a pas de code secret qui s'exécute en arrière quand tu exécute ton code.  Le code Zig est considéré plus lisable que les autres codes de langages programmation.  Par contre, le langage est toujours jeune et peut faire des fautes.  Par exemple, ne dit pas un erreur quand exécuter, mais quand compiler le code.
 
 ## Conclusion
-Cette veille technologique nous permets de comprendre l'idée générale de Zig et ses aspects techniques.  Les sources choisies pour les notes nous offres des explications et exemples concrets des aspects techniques et du code Zig.  L'article choisit nous démontre le pour et contre de Zig.
+Cette veille technologique nous permets de comprendre l'idée générale de Zig et ses aspects techniques.  Les sources choisies pour les notes nous offres des explications et exemples concrets des aspects techniques et du code Zig.  L'article choisi nous démontre le pour et contre de Zig.  Les vidéos nous montrent pourquoi des personnes préfèrent Zig et recommandent d'en apprendre
 
 Notre veille fournit ainsi une base solide pour la partie plus théorique des notes du cours.
