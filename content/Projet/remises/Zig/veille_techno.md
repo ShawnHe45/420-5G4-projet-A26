@@ -25,7 +25,7 @@ Voici sa réponse directe:
 > - **Pas de comportement caché** : pas de mémoire allouée en coulisses, pas de code qui s'exécute sans que vous le voyiez (pas de surcharge d'opérateurs, pas de « magie »).
 > - **Gestion de la mémoire manuelle mais claire** : vous choisissez qui alloue la mémoire en passant explicitement un « allocateur » aux fonctions qui en ont besoin.
 > - **Gestion des erreurs intégrée** : les erreurs sont des valeurs de retour que le compilateur vous oblige à traiter (try, catch), plutôt que des exceptions ou des codes oubliés.
-> - **`comptime`** : la fonctionnalité signature de Zig. Elle permet d'exécuter du code pendant la compilation. Cela remplace à la fois les macros du C et les génériques/templates d'autres langages, avec un seul mécanisme.
+> - `**comptime**` : la fonctionnalité signature de Zig. Elle permet d'exécuter du code pendant la compilation. Cela remplace à la fois les macros du C et les génériques/templates d'autres langages, avec un seul mécanisme.
 > - **Compatibilité avec le C** : vous pouvez appeler des bibliothèques C directement, et même utiliser Zig comme compilateur C (zig cc), très pratique pour la compilation croisée.
 >
 > **À quoi sert-il ?**
@@ -76,7 +76,7 @@ En comparant aux sources du cours, ces sources sont précises et plus complètes
 Dans cette vidéo, on comprends pourquoi ça vaut la peine d'apprendre Zig.  Zig est un langage de programmation de systèmes qui peut être facilement apprendre par les nouveaux programmeurs en comparant à C et à Rust.  C est considéré peu sécuritaire en raison de l'absence de la protection automatique de mémoire, alors que Rust est considéré dur à cause de sa gestion stricte de la mémoire.  Dans Zig, tu peux développer ta propre gestion, donc créer tes propres allocateurs et tes propres règles.  Aussi, la vidéo nous montre qu'on est aussi responsable de la gestion des erreurs et Zig fournit des `runtime panics`.  En bref, si un nouveau programmeur aimerait avoir un goût d'un logiciel plus sécuritaire, Zig est recommandé.
 
 >[!tip]- Développer un jeu avec Zig est en fait très bon
-><iframe width="850" height="530" src="https://www.youtube.com/embed/xIFpg7sBVs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+><iframe width="850" height="530" src="https://www.youtube.com/embed/-xIFpg7sBVs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 Cette vidéo explique comment développer un jeu avec Zig.  Alors que tu as besoin des librairies faits par plusieurs personnes dans la communauté, coder avec Zig fait preuve d'être facile à cause de sa simplicité.  Tu as le contrôle absolue de tous les codes que tu as créé, il n'y a pas de code secret qui s'exécute en arrière quand tu exécute ton code.  Le code Zig est considéré plus lisable que les autres codes de langages programmation.  Par contre, le langage est toujours jeune et peut faire des fautes.  Par exemple, ne dit pas un erreur quand exécuter, mais quand compiler le code.
 
 ## Conclusion
