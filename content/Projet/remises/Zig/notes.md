@@ -24,7 +24,7 @@ Comme avec C++, Zig est utilisé pour créer:
 - Des logiciels embarqués
 
 C'est aussi utilisé pour créer <u>des pilotes</u> et <u>des outils en ligne de commande</u>.
-Un exemple d'un logiciel qui est codé avec Zig est *Ghostty*, un terminal open souurce.
+Un exemple d'un logiciel qui est codé avec Zig est *Ghostty*, un terminal open source.
 
 ## 2. Premier programme
 Avant de commencer avec les notions, soyons un peu familier avec le langage.  Commencons avec un programme classique "Hello, World":
@@ -86,7 +86,11 @@ Ce code devrait sortir
 ```
 Le chiffre du jour est: 5
 ```
-C'est possible de mettre plusieurs variables dans le deuxième paramètre et d'avoir le même type dans le premier.  Il affiche les variables selon l'ordre.  Par exemple dans `std.debug.print("Mes lettres préférés: {c} et {c}", .{x, y}), le code va afficher x dans le premier {c} et y dans le deuxième.<br>
+C'est possible de mettre plusieurs variables dans le deuxième paramètre et d'avoir le même type dans le premier.  Il affiche les variables selon l'ordre.  Par exemple dans 
+```zig
+std.debug.print("Mes lettres préférés: {c} et {c}", .{x, y})
+```
+Le code va afficher `x` dans le premier `{c}` et `y` dans le deuxième.<br>
 La raison pourquoi `print` est dans `std.debug` est que Zig utilise les expressions dans `print` pour comprendre mieux comment votre programme fonctionne.
 
 ## 3. Notions de bases
@@ -116,6 +120,8 @@ Bien sûr, il utilise aussi les types bool et void.
 |---|---|
 |`bool`|Retourne `true` ou `false`|
 |`void`|Indique qu'il y a aucun valeur à retourner|
+
+Pour déclarer un type, au lieu de le mettre en avant de la
 
 Chaque variable que tu crées en Zig doit être obligatoirement initiée
 |Valeur|Description|
