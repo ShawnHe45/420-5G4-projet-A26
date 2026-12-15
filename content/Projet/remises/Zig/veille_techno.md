@@ -8,7 +8,7 @@ weight = 1
 Avant de nous lancer aux notes de cours, regardons qu'est qu'un modèle LLM peut nous dire sur Zig.  Nous allons aussi comparer ces résultats à d'autres sources d'une recherche manuelle directe pour évaluer l'information générée automatique sur ce sujet technique.
 
 ## Premier prompt LLM et réponse du modèle (Claude)
-Pour la réponse LLM, j'ai choisi le modèle qui est considéré le plus puissant à ce jour, Claude.  Il est accessible en web, voici le lien: https://claude.ai/new<br>
+Pour la réponse LLM, j'ai choisi le modèle qui est considéré le plus puissant à ce jour, Claude.  Il est accessible en web: https://claude.ai/new<br>
 Voici le prompt envoyé:
 > Explique-moi, en termes simples, qu'est-ce que Zig et quelles connaissances sont nécessaires pour comprendre le langage.
 
@@ -59,7 +59,7 @@ Prenais en note que j'ai seulement effacer deux informations:
 2. Claude m'a demandé si je veux le comparer à d'autres langues.  Ce n'était pas nécessaire pour cette section.  La comparaison sera fait dans la partie théorique.  C'est possible qu'il va montrer un peu de biais, c'est ce que je veux éviter à la comparaison.
 
 ## Sources pour les notes de cours
-Pour nous aider à la comparaison, nous allons utiliser les sources des notes de cours trouvé par une recherche Internet
+Pour nous aider à la comparaison, nous allons utiliser **quatres** de nos sources des notes de cours trouvées par une recherche Internet
 - Wikipedia: explique l'historique, le syntax et les caractéristiques
 - Site officiel: donne une aperçu approfondie et des exemples de codes
 - Site de guide: nous guide plus sur le code
