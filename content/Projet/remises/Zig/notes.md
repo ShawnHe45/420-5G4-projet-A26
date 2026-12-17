@@ -36,7 +36,7 @@ pub fn main() void {
 }
 ```
 Nous allons utiliser VSCode pour faire du code Zig. Ce n'est pas nécessaire de créer un conteneur Docker.
-- Installer l'extention <u>Zig Language</u> de *zigland* dans VSCode.  
+- Installer l'extention <u>Zig Language</u> de *ziglang* dans VSCode.  
 - Créer un fichier .zig pour que VSCode puisse installer Zig
 - VSCode vous demandera d'installer ZLS (Zig Language Server), appuyer sur oui
     ![](../notif.png)
@@ -48,11 +48,11 @@ Nous allons utiliser VSCode pour faire du code Zig. Ce n'est pas nécessaire de 
     ```
     `zig init` télécharge les fichiers nécessaires pour coder avec Zig
     >[!warning]Attention
-    >Si vous ne pouvez pas faire la commande `zig init` dans le terminal, vous devrez redémarrer l'ordinateur pour que Zig puisse intégrer dans VSCode
+    >Si vous ne pouvez pas faire la commande `zig init` dans le terminal, vous devrez redémarrer l'ordinateur pour que Zig puisse bien intégrer dans VSCode
 - Le terminal devrait afficher ceci:
 ![](../zig-download.png?width=40vw)
 
-Après d'avoir copier le code dans un nouveau fichier et de l'exécuter, le terminal devrait montrer que Zig est en train de charger l'exécution et affiche le résultat
+Après d'avoir copier le code de "Hello, World" dans un fichier et de l'exécuter, le terminal devrait montrer que Zig est en train de charger l'exécution et affiche le résultat
 ![](../code-execute.png?width=40vw)
 >[!info]
 >Vous n'êtes pas obligés d'écrire ce code au terminal.  Vous pouvez juste appuyer sur le bouton 'Exécuter le code' de VSCode
@@ -113,7 +113,9 @@ Si on veux utiliser les types plus familier, comme char et long, il faut mettre 
 |---|---|---|
 |`c_char`|Caractère unique de C|`char`|
 |`c_long`|Grand entier signé de C|`long`|
-|`c_short`|
+|`c_short`|Entier court de C|`short`|
+|`c_int`|Entier signé de C|`int`|
+|`c_uint`|Entier non signé de C|`unsigned int`|
 
 Bien sûr, il utilise aussi les types bool et void.
 |Type de donnée|Utilisation|
@@ -121,20 +123,55 @@ Bien sûr, il utilise aussi les types bool et void.
 |`bool`|Retourne `true` ou `false`|
 |`void`|Indique qu'il y a aucun valeur à retourner|
 
-Pour déclarer un type, au lieu de le mettre en avant de la
-
-Chaque variable que tu crées en Zig doit être obligatoirement initiée
-|Valeur|Description|
-|---|---|
-|`null`|retourne en type `null`|
-|`undefined`|laisser en valeur non définit|
+Pour déclarer un type, au lieu de le mettre en avant de la variable, il faut le mettre après.  Par exmple: 
+```
+var x: i16 = [...]
+```
+Il faut mettre le **:** pour déclarer le type de la variable.
+Chaque variable que tu crées en Zig doit être obligatoirement initiée quand tu la déclare.  Pour la laisser vide, il faut utiliser la valeur `undefined`.
 
 ### 3.2. Opérateurs
+Zig applique les opérateurs standards qu'on est familier<br>
+**Opérateurs arithmétiques**
+|Nom|Opérateur|Syntax|
+|---|---|---|
+|Addition|+|a + b ou a += b|
+|Soustraction|-|a - b ou a -= b|
+|Négation|-|-a|
+|Multiplication|*|a * b ou a *= b|
+|Division|/|a / b ou a /= b|
+
+Par contre, deux des opérateurs de logiques sont un peu différents<br>
+**Opérateurs logiques**
+|Nom|Opérateur|Syntax|
+|---|---|---|
+|Logique ET|and|a and b|
+|Logique OU|or|a or b|
+|Non booléen|!|!a|
+|Égalité|==|a == b|
+|Inégalité|!=|a != b|
+|Plus grand que|>|a > b|
+|Plus grand ou égal que|>=|a >= b|
+|Plus petit que|<|a < b|
+|Plus petit ou égal que|<=|a <= b|
 
 ### 3.3. Conditions
 #### if
-
+Zig utilise l'expréssion standard de if: `if(...){...}`.  Il déclenche si l'opération du code fait l'encontre à la condition de `if`
+```zig
+if(a==b){
+    //code si on fait l'encontre de la condition
+}
+```
 #### if else
+C'est la même chose pour `if ... else ...`
+```zig
+if(a!=b){
+    //code si la condition est vraie
+}else{
+    //code si la condition est fausse
+}
+```
 
 #### switch
 
@@ -144,8 +181,39 @@ Chaque variable que tu crées en Zig doit être obligatoirement initiée
 #### for
 
 ### 3.5. Fonctions
+Pour déclarer une fonction, il faut écrire la syntax `fn` pour indiquer à Zig que c'est une fontion.  Toutes les fonctions sont privées par défaut.  Donc si vous écriver `fn fonction1() void{...}`, Zig le considère comme une fonction privée, seulement le fichier qui contient cette fonction peut l'utiliser.  Pour le rendre accessible à tous les fichiers, il faut mettre le mot clé `pub` au début de la déclaration de la fonction.  Cela rend les fonctions publiques et c'est possible de l'importer avec `@import`.<br>
+Comme avec les variables, on déclare le type de la fonction à la fin.  Juste avant le `{`<br>
+Exemple:
+```zig
+//Fichier 1 test.zig
+
+//Fonction privé
+fn multiplication(x:i32, y:i32) i32{
+    [...]
+}
+
+//Fonction publique
+pub fn division(x:i32, y:i32) i32{
+    [...]
+}
+```
+```zig
+//Fichier 2 main.zig
+
+const std = @import("std")
+const math = @import("test.zig")
+
+pub fn main() void{
+    //const produit = math.multiplication(8, 8);  //Zig retournera une erreur de compilation, car main.zig n'a pas accès à la fonction multiplication
+    const quotient = math.division(64, 8);
+    std.debug.print("{d}", .{quotient});    //La fonction division retourne un 8, la valeur est sauvegarder dans quotient et la valeur est affiché dans le terminal par print()
+}
+```
 
 ### 3.6. Tableaux
+
+### Info boni
+#### Entré de clavier
 
 ## 4. Comparaison avec C++
 Comme si c'est un langage lié à C, c'est normal qu'il est comparé avec d'autres langages de programmation de systèmes.  On ne va pas comparer à toutes les langues.  On va plutôt le comparer à une langue de programmation qu'on est familier dans ce cours le C++
@@ -158,3 +226,4 @@ Comme si c'est un langage lié à C, c'est normal qu'il est comparé avec d'autr
 - Dev.to: https://dev.to/arshtechpro/zig-the-honest-systems-language-you-have-been-ignoring-45ei
 - Learning Zig - Karl Seguin: https://www.openmymind.net/learning_zig/language_overview_1/
 - Debugging Zig applications: https://pedropark99.github.io/zig-book/Chapters/02-debugging.html
+- Zig Programming Language Reference: https://ziglang.org/documentation/master/
