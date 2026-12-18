@@ -6,14 +6,14 @@ weight = 2
 # Théorie et pratique de Zig
 
 ## 1. Introduction
-Zig est un langage de programmation polyvalent développé par Andrew Kelley qui a été conçu d'améliorer et de remplacer le langage **C**.  La raison pourquoi le langage est développé est simplement parce que Andrew Kelley était insatisfait des autres langages, Go, Rust et C++.  C'est considéré comme un langage de niveau bas à cause de sa simplicité.  Zig est un langage qui est toujours jeune.  Selon le site officiel, au temps que j'écris les notes de cours, il est en version 0.17.
+Zig est un langage de programmation polyvalent développé par Andrew Kelley qui a été conçu d'améliorer et de remplacer le langage **C**.  La raison pourquoi le langage est développé est simplement parce que Andrew Kelley était insatisfait des autres langages, Go, Rust et C++.  C'est considéré comme un langage de niveau bas à cause de sa simplicité.  Zig est un langage qui est toujours jeune.  Il n'a pas encore atteint version **1.0**.  Selon le site officiel, au temps que j'écris les notes de cours, il est en version **0.17**.
 
 ### 1.1. Caractéristiques de Zig
 Voici les principales caractéristiques de Zig:
 - **Aucun fonction caché**: Dans Zig, il y a aucun allocation de mémoire caché et aucun flux de contrôle caché.  C'est-à-dire que le code exécute qu'est-ce que tu as écrit.
 - **`comptime`**: Éxecute le code pendant la compilation.  Il y a aucun macro ni de préprocessus.  Il permets aussi de vérifier les erreurs.
 - **Gestion manuelle des mémoires**: Tu gères et crées toi-même les allocateurs de mémoires
-- **Gestion d'erreurs** En Zig, les erreurs sont des valeurs et sont gérés avec `try` et `catch`.  Tu crées tes propres exceptions.
+- **Gestion d'erreurs** En Zig, les erreurs sont des valeurs et sont gérés avec `try` et `catch`.  Zig a aucun exception, tu crées les exceptions.
 - **Compatibilité avec C**: Zig a accès directement aux bibliothèques C.  Il peut être utiliser comme un compilateur de C.
 
 ### 1.2. Utilisation de Zig
@@ -177,8 +177,19 @@ if(a!=b){
 
 ### 3.4. Boucles
 #### while
+Zig utilise la condition habituelle du boucle while
+```zig
+while(i<100){
+    [...]
+}
+```
 
 #### for
+```zig
+for([...])|i|{
+    [...]
+}
+```
 
 ### 3.5. Fonctions
 Pour déclarer une fonction, il faut écrire la syntax `fn` pour indiquer à Zig que c'est une fontion.  Toutes les fonctions sont privées par défaut.  Donc si vous écriver `fn fonction1() void{...}`, Zig le considère comme une fonction privée, seulement le fichier qui contient cette fonction peut l'utiliser.  Pour le rendre accessible à tous les fichiers, il faut mettre le mot clé `pub` au début de la déclaration de la fonction.  Cela rend les fonctions publiques et c'est possible de l'importer avec `@import`.<br>
@@ -211,12 +222,28 @@ pub fn main() void{
 ```
 
 ### 3.6. Tableaux
+Pour déclarer un tableau, c'est comme d'habitude, mais avec une petite nouvelle touche
+```zig
+const a = [5]u8{'h','e','l','l','o'};   //Déclarer un tableau avec une taillé définit
+const b = [_]u8{'w','o','r','l','d'};   //Déclare sans définir la taille
+```
+Pour savoir la taille d'un tableau avec la taille pas définit, on appelle `len`
+```zig
+const tab = [_]u8{'s','h','a','w','n'};
+const length = tab.len;     //Retourne 5
+```
 
 ### Info boni
 #### Entré de clavier
 
 ## 4. Comparaison avec C++
-Comme si c'est un langage lié à C, c'est normal qu'il est comparé avec d'autres langages de programmation de systèmes.  On ne va pas comparer à toutes les langues.  On va plutôt le comparer à une langue de programmation qu'on est familier dans ce cours le C++
+Comme si c'est un langage lié à C, c'est normal qu'il est comparé avec d'autres langages de programmation de systèmes.  On ne va pas comparer à toutes les langues.  On va plutôt le comparer à une langue de programmation qu'on est familier dans ce cours le C++.
+### Comparaison
+|Catégorie|Zig|C++|
+|---|---|---|
+|Simplicité|Un design minimaliste qui évite tous les caractèristiques complexe|A une plus grande nombre de caractéristiques|
+|Niveau|Bas|Intermédiaire|
+|Gestion mémoire|Créer tes propres allocateurs explicites|
 
 
 ## Sources
