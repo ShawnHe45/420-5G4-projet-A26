@@ -243,7 +243,8 @@ Comme si c'est un langage lié à C, c'est normal qu'il est comparé avec d'autr
 |---|---|---|
 |Simplicité|Un design minimaliste qui évite tous les caractèristiques complexe|A une plus grande nombre de caractéristiques|
 |Niveau|Bas|Intermédiaire|
-|Gestion mémoire|Créer tes propres allocateurs explicites|
+|Gestion mémoire|Créer tes propres allocateurs explicites|Contrôle total et gérer le cycle de vie via RAII de l'allocateurs|
+|Compilation
 
 
 ## Sources
