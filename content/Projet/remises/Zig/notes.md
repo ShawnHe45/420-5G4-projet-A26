@@ -76,22 +76,30 @@ Le point d'entrée pour Zig s'appelle `main` comme dans C++. Il utilise `{}` pou
 ```zig
 std.debug.print("Hello, World!\n", .{});
 ```
-`print` est le flux de sortie de la librairie standard et fonctionne comme le `print` de Java ou Python.  Par contre, il faut avoir deux paramètres pour que Zig puisse afficher *Hello, World!*.  Le premier paramètre de print est qu'est-ce qui va afficher dans le terminal.  C'est la formation de texte de print.  Le deuxième paramètre, `.{}`, te permets de mettre les variables dans l'affichage du print.  Une fois que vous avez mis ta variable dans le deuxième paramètre, tu peux la mettre le premier argument à l'aide des `{}` et des caractères qui indiquent le type de la variable, par exemple `s` pour String et `d` pour les décimals.  
+`print` est le flux de sortie de la librairie standard et fonctionne comme le `print` de Java ou Python.  Par contre, il faut avoir deux paramètres pour que Zig puisse afficher *Hello, World!*.  Le premier paramètre de print est qu'est-ce qui va afficher dans le terminal.  C'est la formation de texte de print.  Le deuxième paramètre, `.{}`, te permets de mettre les variables dans l'affichage du print.  C'est important que vous écrivez `.{}`, car il pointe au compilateur l'adresse mémoire des éléments à leur destination.  Une fois que vous avez mis ta variable dans le deuxième paramètre, tu peux la formatter dans le premier argument à l'aide des accolades et, à l'intérieur des accolades, un caractère qui indiquent le type de la variable.  
+|Type dans print|Définition|
+|---|---|
+|`{d}`|Performe un formatage décimal pour les types numériques|
+|`{c}`|Format les octets en caractères ascii et format les caractères nomales|
+|`{s}`|Produit du string|
+
 Exemple
 ```zig
-var x: i16 = 5
+const x: i16 = 5
 std.debug.print("Le chiffre du jour est: {d}", .{x})
 ```
 Ce code devrait sortir
 ```
 Le chiffre du jour est: 5
 ```
+`.{}` a pointé au compilateur que l'adresse mémoire de x devrait être à {d}
 C'est possible de mettre plusieurs variables dans le deuxième paramètre et d'avoir le même type dans le premier.  Il affiche les variables selon l'ordre.  Par exemple dans 
 ```zig
 std.debug.print("Mes lettres préférés: {c} et {c}", .{x, y})
 ```
 Le code va afficher `x` dans le premier `{c}` et `y` dans le deuxième.<br>
-La raison pourquoi `print` est dans `std.debug` est que Zig utilise les expressions dans `print` pour comprendre mieux comment votre programme fonctionne.
+La raison pourquoi `print` est dans `std.debug` est que Zig utilise les expressions dans `print` pour comprendre mieux comment votre programme fonctionne.<br>
+Désormais, on ne vera pas comment un utilisateur peut écrire. Car le code du input est un peu complexe.  Pour ce cours, on va juste voir la surrface de Zig. 
 
 ## 3. Notions de bases
 Pour ce cours, nous allons juste voire 6 notions pour apprendre la base de Zig
@@ -100,13 +108,15 @@ Zig utilise aussi les types de base, mais un peu compliqué.  Par exemple, au li
 
 |Type de donnée|Utilisation|Équivalent en C|
 |---|---|---|
-|préfix `u`|type non signé|`unsigned`|
 |`i8`|Entier en 8 bits|`int8_t`|
 |`i16`|Entier en 16 bits|`int`|
 |`i32`|Entier en 32 bits|`int32_t`|
 |`f16`|Nombre à virgule flottante en 16 bits|`_Float16`|
 |`f32`|Nombre à virgule flottante en 32 bits|`float`|
 |`f64`|Nombre à virgule flottante en 64 bits|`double`|
+|`u8`|Entier non signé en 8 bits (aussi utilisé pour les caractères)|`uint8_t`|
+|`u16`|Entier non signé en 16 bits|`uint16_t`|
+|`u32`|Entier non signé en 32 bits|`uint32_t`|
 
 Si on veux utiliser les types plus familier, comme char et long, il faut mettre un préfixe `c_` avant le nom du type.  Cela appelle la bibliothèque de C pour obtenir le type de donnée.
 |Type de donnée|Utilisation|Équivalent en C|
@@ -128,7 +138,12 @@ Pour déclarer un type, au lieu de le mettre en avant de la variable, il faut le
 var x: i16 = [...]
 ```
 Il faut mettre le **:** pour déclarer le type de la variable.
-Chaque variable que tu crées en Zig doit être obligatoirement initiée quand tu la déclare.  Pour la laisser vide, il faut utiliser la valeur `undefined`.
+Chaque variable que tu crées en Zig doit être obligatoirement initiée quand tu la déclare.  Pour la laisser vide, il faut utiliser la valeur `undefined`.<br>
+Vous pouvez remarquer qu'au début de la déclariation d'une variable dans l'exemple que j'ai mis un mot clé qui s'apelle `var`.  Ce mot clé indique si la variable que je viens de déclarer peut être modifier durant mon programme.
+|Mot clé|Description|
+|---|---|
+|`var`|La variable peut être modifiable|
+|`const`|La variable ne peut pas être modifier|
 
 ### 3.2. Opérateurs
 Zig applique les opérateurs standards qu'on est familier<br>
@@ -173,11 +188,9 @@ if(a!=b){
 }
 ```
 
-#### switch
-
 ### 3.4. Boucles
 #### while
-Zig utilise la condition habituelle du boucle while
+Zig utilise la condition habituelle du boucle `while`
 ```zig
 while(i<100){
     [...]
@@ -185,11 +198,13 @@ while(i<100){
 ```
 
 #### for
+Cependant, la condition pour `for` est différent
 ```zig
-for([...])|i|{
+for(items)|item|{
     [...]
 }
 ```
+Les parenthèse après le `for` indique le tableau qu'on aimerait itérer. Les `|_|` indiquent les éléments du tableau qu'on aimerait capturer.  Il peut avoir un deuxième paramètre: `for(tab, 0..)|value, key|{}`.  Le deuxième paramètre indique l'index.  Dans les parenthèses, le deuxième paramètre indique quel index l'itération commence.
 
 ### 3.5. Fonctions
 Pour déclarer une fonction, il faut écrire la syntax `fn` pour indiquer à Zig que c'est une fontion.  Toutes les fonctions sont privées par défaut.  Donc si vous écriver `fn fonction1() void{...}`, Zig le considère comme une fonction privée, seulement le fichier qui contient cette fonction peut l'utiliser.  Pour le rendre accessible à tous les fichiers, il faut mettre le mot clé `pub` au début de la déclaration de la fonction.  Cela rend les fonctions publiques et c'est possible de l'importer avec `@import`.<br>
@@ -220,6 +235,7 @@ pub fn main() void{
     std.debug.print("{d}", .{quotient});    //La fonction division retourne un 8, la valeur est sauvegarder dans quotient et la valeur est affiché dans le terminal par print()
 }
 ```
+Bien sûr, pour qu'une fonction retourne son résultat, on écrit `return`.
 
 ### 3.6. Tableaux
 Pour déclarer un tableau, c'est comme d'habitude, mais avec une petite nouvelle touche
@@ -227,14 +243,16 @@ Pour déclarer un tableau, c'est comme d'habitude, mais avec une petite nouvelle
 const a = [5]u8{'h','e','l','l','o'};   //Déclarer un tableau avec une taillé définit
 const b = [_]u8{'w','o','r','l','d'};   //Déclare sans définir la taille
 ```
+
 Pour savoir la taille d'un tableau avec la taille pas définit, on appelle `len`
 ```zig
 const tab = [_]u8{'s','h','a','w','n'};
 const length = tab.len;     //Retourne 5
 ```
-
-### Info boni
-#### Entré de clavier
+C'est grâce aux tableaux qu'on peut faire un string
+```zig
+const chaine:[]const u8 = "string";
+```
 
 ## 4. Comparaison avec C++
 Comme si c'est un langage lié à C, c'est normal qu'il est comparé avec d'autres langages de programmation de systèmes.  On ne va pas comparer à toutes les langues.  On va plutôt le comparer à une langue de programmation qu'on est familier dans ce cours le C++.
@@ -244,10 +262,15 @@ Comme si c'est un langage lié à C, c'est normal qu'il est comparé avec d'autr
 |Simplicité|Un design minimaliste qui évite tous les caractèristiques complexe|A une plus grande nombre de caractéristiques|
 |Niveau|Bas|Intermédiaire|
 |Gestion mémoire|Créer tes propres allocateurs explicites|Contrôle total et gérer le cycle de vie via RAII de l'allocateurs|
-|Compilation
+|Transparence|Cache aucun flux de contrôle ni d'allocation|Utilise des mécanismes implicites et utilise des tas de mémoire derrière l'utilisateur|
+|Utilisation|Est utilisé pour des tâches minimalistes|Est utilisé pour plusieurs projets complexes|
+|Communauté|Restreinte|Massive|
+
+En synthèse, Zig offre un programme qui n'a aucun caractèristique complexe et ne cache rien à ses utilisateurs.  Cependant, il n'est pas fait pour des mécanismes complexe, comme le contrôle total de l'allocateur, et donc n'est pas utilisé pour des grosses compagnies.
 
 
 ## Sources
+Pour savoir plus de notions de Zig, visitez ses sources
 - Wikipédia: https://en.wikipedia.org/wiki/Zig_(programming_language)
 - Site officiel de Zig: https://ziglang.org/intro/
 - Site de guide: https://zig.guide/

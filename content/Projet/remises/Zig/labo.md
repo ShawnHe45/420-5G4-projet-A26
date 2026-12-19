@@ -5,42 +5,55 @@ weight = 3
 
 # Exercices
 
-Pour améliorer votre compétence avec Zig, prenez le temps à faire ces exercices.  Chaque exercice sera un peu plus dure que le dernier
+Pour améliorer votre compétence avec Zig, prenez le temps à faire ces exercices.  Chaque exercice sera un peu plus dure que le dernier.  Ceux qui sont marqués avec exemple de réponse, signifie que l'exercice n'a pas de réponse définitive.  Le but de ce atelier est de savoir comment coder en niveau de surface Zig.
 
 ### 1.
-**Écriver un programme qui fait des calculs sans l'entré d'un utilisateur**<br>
-Dans le problème, je vous donne cinq variables et je demande qu'on me retourne au résultat spécifique.  Il devrait s'afficher de le terminal.
+**Écrivez un string**<br>
+Vous devrez écrire une phrase avec la notion de string et elle devrait s'afficher dans le terminal. Ne pas utiliser une boucle<br>
+Exemple de réponse
+```
+Sortie: Bonne vacance
+```
+
+### 2.
+**Écriver un programme qui fait des calculs**<br>
+Dans le problème, je vous donne cinq variables et je demande qu'on me retourne un résultat spécifique.  Il devrait s'afficher de le terminal.
 ```
 Données: a=5, b=2, c=7, d=1, e=4
 Résultat: 13
 ```
 
-### 2.
-
 ### 3.
+**Écrivez une boucle qui affiche tous les éléments d'un tableau**<br>
+Je vous donne 10 éléments d'un tableau et je veux que ces éléments affichent dans le terminal avec un saut de ligne
+```
+Données: f, i, n, s, e, s, s, i, o, n
+Résultat: f
+          i
+          n
+          s
+          e
+          s
+          s
+          i
+          o
+          n
+```
 
 ### 4.
+**Écrivez un programme qui compare la supérioté des variables**<br>
+Avec trois variables avec des valeurs déclarés dans le programme, on veut les comparer et que le terminal affiche qui est le plus grand.  Si les trois variables sont égales, le terminal affichera qu'elles sont égales<br>
+Exemple de réponse
+```
+Données: a = 32, b = 31, c = 29
+Sortie: a est le plus grand
+```
 
 ### 5.
-**Écrivez un programme qui affiche le contenu d'un tableau avec les entrées de l'utilisateur**<br>
-Avec le claviers, écrivez 5 éléments d'un tableau et fait afficher ces éléments dans le terminal
+**Écrivez un programme calcule un prix avec taxes grâce aux deux fonctions qui vient d'un autre fichier**<br>
+Le premier fichier contient la fonction main().  Le deuxième doit contenir une fonction publique et une fonction privée.  Assurez-vous que ces deux fonctions sont utilisés.<br>
+Exemple de réponse
 ```
-Entré: el1=f, el2=c, el3=i, el4=s, el5=g
-Sortie: f,c,i,s,g
+Données: 43
+Sortie: 49.44
 ```
-
-### 6.
-**Écrivez un programme qui importe les fonctions d'un autre fichier**<br>
-Le premier fichier contient la fonction main().  Le deuxième doit contenir une fonction publique et une fonction privée.  Assurez-vous que ces deux fonctions sont utilisés.
-```
-Entré:
-Sortie:
-```
-
-### 7.
-
-### 8.
-
-### 9.
-
-### 10.
